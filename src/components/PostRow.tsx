@@ -21,7 +21,7 @@ export default function PostRow({ post }: { post: Post }) {
     >
       <div className="flex flex-col gap-2">
         <h2 className="text-sm font-bold">{post.title}</h2>
-        <p className="text-muted-foreground">{post.excerpt}</p>
+        <p className="font-prose text-muted-foreground">{post.excerpt}</p>
         <Badge className={style.tint}>{post.category}</Badge>
       </div>
       <div className="text-muted-foreground flex shrink-0 flex-col items-end justify-between text-right">

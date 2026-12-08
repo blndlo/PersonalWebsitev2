@@ -8,6 +8,7 @@ export const profile = {
     label: 'linkedin.com/in/blessmorendlovu',
     url: 'https://www.linkedin.com/in/blessmorendlovu/',
   },
+  source: 'https://github.com/blndlo/PersonalWebsitev2',
   location: 'Cape Town, South Africa',
   cv: { url: cvUrl, fileName: 'Blessmore-Ndlovu-CV.pdf' },
 };

@@ -12,7 +12,7 @@ export default function HomeContent() {
         subtitle="Cloud Engineer · Networking · Infrastructure as Code"
       />
 
-      <div className="flex max-w-[68ch] flex-col gap-4 text-sm/7">
+      <div className="font-prose flex max-w-[68ch] flex-col gap-4 text-[15px]/relaxed">
         <p>
           Cloud engineer and network specialist based in Cape Town. I specialize in cloud
           networking, infrastructure automation and operational excellence, helping organizations

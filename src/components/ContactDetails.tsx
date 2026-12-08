@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
 import { MapPin } from 'lucide-react';
 
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/profile';
 import SectionLabel from './SectionLabel';
@@ -20,7 +20,7 @@ function ContactRow({ icon, label, value, href, external }: ContactRowProps) {
     <a
       href={href}
       {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
-      className="hover:bg-muted flex items-center gap-3 rounded-md border p-3 text-left transition-colors"
+      className="hover:bg-muted/50 flex items-center gap-3 rounded-md border p-3 text-left transition-colors"
     >
       <span className="text-muted-foreground" aria-hidden="true">
         {icon}
@@ -37,9 +37,7 @@ export default function ContactDetails() {
   return (
     <Card className="w-full">
       <CardHeader>
-        <CardTitle>
-          <SectionLabel>Direct</SectionLabel>
-        </CardTitle>
+        <SectionLabel>Direct</SectionLabel>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <ContactRow

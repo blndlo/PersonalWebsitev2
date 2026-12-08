@@ -1,4 +1,4 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import { Card, CardHeader, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import SectionLabel from './SectionLabel';
 
@@ -8,9 +8,7 @@ export default function Interests() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>
-          <SectionLabel>Outside of work</SectionLabel>
-        </CardTitle>
+        <SectionLabel>Outside of work</SectionLabel>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">
         {interests.map((interest) => (

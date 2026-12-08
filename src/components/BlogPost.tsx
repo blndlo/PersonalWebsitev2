@@ -54,7 +54,7 @@ export default function BlogPost() {
                 ))}
               </div>
             </header>
-            <div className="text-sm">
+            <div className="font-prose text-[15px]">
               <Markdown content={body} />
             </div>
           </CardContent>

@@ -66,12 +66,12 @@ const components: Components = {
     <blockquote className="text-muted-foreground my-4 border-l-4 pl-4">{children}</blockquote>
   ),
   pre: ({ children }) => (
-    <pre className="my-4 overflow-x-auto rounded-md bg-zinc-900 p-4 text-zinc-100 [&_code]:bg-transparent [&_code]:p-0">
+    <pre className="my-4 overflow-x-auto rounded-md border bg-zinc-900 p-4 font-mono text-zinc-100 dark:bg-zinc-950 [&_code]:bg-transparent [&_code]:p-0">
       {children}
     </pre>
   ),
   code: ({ className, children }) => (
-    <code className={cn('bg-muted rounded-sm px-1 py-0.5', className)}>{children}</code>
+    <code className={cn('bg-muted rounded-sm px-1 py-0.5 font-mono', className)}>{children}</code>
   ),
   table: ({ children }) => (
     <div className="my-4 overflow-x-auto">

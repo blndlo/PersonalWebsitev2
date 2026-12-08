@@ -25,6 +25,14 @@ export function Footer() {
           >
             GitHub
           </a>
+          <a
+            href={profile.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={footerLinkClass}
+          >
+            Source
+          </a>
         </nav>
       </Container>
     </footer>

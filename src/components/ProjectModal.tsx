@@ -28,7 +28,9 @@ export default function ProjectModal({ project, open, onOpenChange }: ProjectMod
             <div className="space-y-4 p-6">
               <DialogHeader>
                 <DialogTitle className="text-base font-bold">{project.title}</DialogTitle>
-                <DialogDescription className="text-sm">{project.description}</DialogDescription>
+                <DialogDescription className="font-prose text-sm">
+                  {project.description}
+                </DialogDescription>
               </DialogHeader>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1">
