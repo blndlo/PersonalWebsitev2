@@ -33,7 +33,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
   return (
     // The title button's ::after overlay stretches over the whole card, so the
     // card is clickable while the <h2> keeps its heading role.
-    <Card className="relative gap-0 rounded-md py-0 transition-shadow hover:shadow-md">
+    <Card className="relative gap-0 py-0 transition-shadow hover:shadow-md">
       <ProjectThumbnail project={project} className="h-28 w-full" />
       <div className="flex flex-1 flex-col gap-2 p-4">
         <h2 className="text-sm font-bold">
@@ -48,7 +48,7 @@ export default function ProjectCard({ project, onSelect }: ProjectCardProps) {
         <p className="text-muted-foreground">{project.summary}</p>
         <div className="flex flex-wrap gap-1">
           {project.tags.map((tag) => (
-            <Badge key={tag} variant="outline" className="rounded-sm">
+            <Badge key={tag} variant="outline">
               {tag}
             </Badge>
           ))}

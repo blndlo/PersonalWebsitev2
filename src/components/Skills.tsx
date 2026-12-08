@@ -1,5 +1,6 @@
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import SectionLabel from './SectionLabel';
 
 const skills = [
   'AWS',
@@ -18,10 +19,10 @@ const skills = [
 
 export default function Skills() {
   return (
-    <Card className="rounded-md lg:mx-36">
+    <Card>
       <CardHeader>
         <CardTitle>
-          <h2 className="font-bold">TOOLS & TECH</h2>
+          <SectionLabel>Tools &amp; Tech</SectionLabel>
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">

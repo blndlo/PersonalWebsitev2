@@ -1,28 +1,24 @@
 import Appshell from './Appshell';
+import Container from './Container';
 import HomePicture from './HomePicture';
 import HomeContent from './HomeContent';
 import Skills from './Skills';
 import Certifications from './Certifications';
+import Interests from './Interests';
 
 export default function Home() {
   return (
     <Appshell>
-      {/* Main wrapper stacks children vertically */}
-      <div className="flex flex-col">
-        {/* Top row: stacked on mobile, side by side from md up */}
-        <div className="flex flex-col items-center gap-6 px-4 pt-8 pb-8 md:flex-row md:items-stretch md:justify-evenly md:gap-0 md:p-16 md:pb-8">
+      <Container className="flex flex-col gap-8 py-10 md:py-14">
+        {/* Photo + intro: stacked below lg, fixed photo column from lg up */}
+        <section className="grid items-start gap-8 lg:grid-cols-[280px_1fr] lg:gap-12">
           <HomePicture />
           <HomeContent />
-        </div>
-        {/* Middle row */}
-        <div className="px-4 pb-8 md:px-16">
-          <Skills />
-        </div>
-        {/* Bottom row */}
-        <div className="px-4 pb-8 md:px-16">
-          <Certifications />
-        </div>
-      </div>
+        </section>
+        <Skills />
+        <Certifications />
+        <Interests />
+      </Container>
     </Appshell>
   );
 }

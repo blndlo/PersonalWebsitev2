@@ -21,7 +21,7 @@ type ProjectModalProps = {
 export default function ProjectModal({ project, open, onOpenChange }: ProjectModalProps) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="gap-0 overflow-hidden rounded-md p-0 sm:max-w-xl">
+      <DialogContent className="gap-0 overflow-hidden p-0 sm:max-w-xl">
         {project && (
           <>
             <ProjectThumbnail project={project} className="h-40 w-full" />
@@ -33,21 +33,21 @@ export default function ProjectModal({ project, open, onOpenChange }: ProjectMod
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1">
                   {project.tags.map((tag) => (
-                    <Badge key={tag} variant="outline" className="rounded-sm">
+                    <Badge key={tag} variant="outline">
                       {tag}
                     </Badge>
                   ))}
                 </div>
                 <div className="flex gap-2">
                   {project.githubUrl && (
-                    <Button className="rounded-sm" asChild>
+                    <Button asChild>
                       <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
                         GitHub <ArrowUpRight data-icon="inline-end" />
                       </a>
                     </Button>
                   )}
                   {project.liveUrl && (
-                    <Button variant="outline" className="rounded-sm" asChild>
+                    <Button variant="outline" asChild>
                       <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
                         Live <ArrowUpRight data-icon="inline-end" />
                       </a>

@@ -29,3 +29,7 @@ dist-ssr
 .claude/
 CLAUDE.md
 CLAUDE.local.md
+
+# Private deployment notes
+DEPLOY-CPANEL.md
+.playwright-mcp/

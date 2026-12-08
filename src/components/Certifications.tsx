@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import SectionLabel from './SectionLabel';
 
 const certifications = [
   {
@@ -36,10 +37,10 @@ const certifications = [
 
 export default function Certifications() {
   return (
-    <Card className="rounded-md lg:mx-36">
+    <Card>
       <CardHeader>
         <CardTitle>
-          <h2 className="font-bold">CERTIFICATIONS</h2>
+          <SectionLabel>Certifications</SectionLabel>
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-wrap gap-2">
@@ -47,7 +48,7 @@ export default function Certifications() {
           <Badge
             key={url}
             variant="outline"
-            className="h-auto rounded-sm text-left whitespace-normal"
+            className="h-auto py-1.5 text-left whitespace-normal"
             asChild
           >
             <a href={url} target="_blank" rel="noopener noreferrer">

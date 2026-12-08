@@ -1,16 +1,10 @@
-import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
+import PageHeader from './PageHeader';
 
 export default function ContactHeader() {
   return (
-    <Card className="rounded-md text-center">
-      <CardHeader>
-        <CardTitle>
-          <h1 className="font-bold">Get In Touch</h1>
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <p>Have something in mind? I'd love to hear from you.</p>
-      </CardContent>
-    </Card>
+    <PageHeader
+      title="Contact"
+      subtitle="Roles, collaborations or a question about cloud and networking: send a message."
+    />
   );
 }

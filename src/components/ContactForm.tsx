@@ -11,7 +11,7 @@ type Status = 'idle' | 'sending' | 'invalid' | 'error' | SendResult;
 
 const emptyForm: ContactMessage = { name: '', email: '', subject: '', message: '' };
 
-const fieldClass = 'mt-1 rounded-sm';
+const fieldClass = 'mt-1';
 
 export default function ContactForm() {
   const [form, setForm] = useState<ContactMessage>(emptyForm);
@@ -56,7 +56,7 @@ export default function ContactForm() {
   }
 
   return (
-    <Card className="w-full rounded-md md:max-w-2xl md:flex-1">
+    <Card className="w-full">
       <CardContent>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4 text-left">
           <div>
@@ -120,7 +120,7 @@ export default function ContactForm() {
               placeholder="Write your message here..."
               value={form.message}
               onChange={update}
-              className="border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 mt-1 w-full resize-y rounded-sm border bg-transparent px-2.5 py-2 text-xs outline-none focus-visible:ring-1"
+              className="border-input placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:border-destructive aria-invalid:ring-destructive/20 dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40 mt-1 w-full resize-y rounded-md border bg-transparent px-2.5 py-2 text-base outline-none focus-visible:ring-1 aria-invalid:ring-1 md:text-sm"
             />
           </div>
 
@@ -137,13 +137,13 @@ export default function ContactForm() {
             />
           </div>
 
-          <Button type="submit" className="rounded-sm" disabled={status === 'sending'}>
+          <Button type="submit" variant="brand" size="lg" disabled={status === 'sending'}>
             {status === 'sending' ? 'Sending…' : 'Send message'}
           </Button>
 
           <div aria-live="polite">
             {status === 'sent' && (
-              <div className="flex items-center gap-3 rounded-md border border-emerald-300 bg-emerald-50 p-3 text-emerald-900">
+              <div className="border-brand/40 bg-brand/10 text-foreground flex items-center gap-3 rounded-md border p-3">
                 <CheckCircle size={20} aria-hidden="true" />
                 <div>
                   <p className="font-bold">Message sent!</p>

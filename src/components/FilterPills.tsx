@@ -17,7 +17,7 @@ export default function FilterPills({ label, options, active, onChange }: Filter
           <Badge
             key={option}
             variant={isActive ? 'default' : 'outline'}
-            className="h-6 cursor-pointer rounded-sm px-2.5"
+            className="h-6 cursor-pointer px-2.5"
             asChild
           >
             <button type="button" aria-pressed={isActive} onClick={() => onChange(option)}>

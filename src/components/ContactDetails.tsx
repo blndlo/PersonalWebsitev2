@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react';
 import { EnvelopeSimple, GithubLogo, LinkedinLogo } from '@phosphor-icons/react';
+import { MapPin } from 'lucide-react';
 
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { profile } from '@/data/profile';
+import SectionLabel from './SectionLabel';
 
 type ContactRowProps = {
   icon: ReactNode;
@@ -33,10 +35,10 @@ function ContactRow({ icon, label, value, href, external }: ContactRowProps) {
 
 export default function ContactDetails() {
   return (
-    <Card className="w-full rounded-md md:w-80 md:shrink-0">
-      <CardHeader className="text-center">
+    <Card className="w-full">
+      <CardHeader>
         <CardTitle>
-          <h2 className="font-bold">Contact Details</h2>
+          <SectionLabel>Direct</SectionLabel>
         </CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
@@ -60,14 +62,11 @@ export default function ContactDetails() {
           href={profile.github.url}
           external
         />
-        <div className="pt-2 text-center">
-          <p className="font-bold">Based in</p>
-          <p className="p-1.5">
-            <span aria-hidden="true">📍</span>
-            {profile.location}
-          </p>
-        </div>
-        <Button variant="outline" className="rounded-sm" asChild>
+        <p className="text-muted-foreground flex items-center gap-1.5 pt-1">
+          <MapPin aria-hidden="true" className="size-3.5" />
+          Based in {profile.location}
+        </p>
+        <Button variant="brand" size="lg" asChild>
           <a href={profile.cv.url} download={profile.cv.fileName}>
             Download CV
           </a>

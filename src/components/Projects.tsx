@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Card, CardContent } from '@/components/ui/card';
 import Appshell from './Appshell';
+import Container from './Container';
 import PageHeader from './PageHeader';
 import FilterPills from './FilterPills';
 import ProjectCard from './ProjectCard';
@@ -24,14 +25,14 @@ export default function Projects() {
 
   return (
     <Appshell>
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 md:px-8">
+      <Container className="flex flex-col gap-8 py-10 md:py-14">
         <PageHeader title="Projects" subtitle="Things I've built outside the 9 to 5" />
 
         {projects.length === 0 ? (
           <ComingSoon message="I'm putting together write-ups of my projects. Check back soon." />
         ) : (
           <>
-            <Card className="rounded-md py-3">
+            <Card className="py-3">
               <CardContent>
                 <FilterPills
                   label="Filter"
@@ -49,7 +50,7 @@ export default function Projects() {
             </div>
           </>
         )}
-      </div>
+      </Container>
 
       {/* Keep `selected` after closing so the content doesn't vanish mid close-animation */}
       <ProjectModal project={selected} open={modalOpen} onOpenChange={setModalOpen} />

@@ -15,14 +15,14 @@ export default function PostRow({ post }: { post: Post }) {
   const card = (
     <Card
       className={cn(
-        'flex-row justify-between gap-4 rounded-md border-l-4 px-4 transition-shadow hover:shadow-md',
+        'flex-row justify-between gap-4 border-l-4 px-4 transition-shadow hover:shadow-md',
         style.accent,
       )}
     >
       <div className="flex flex-col gap-2">
         <h2 className="text-sm font-bold">{post.title}</h2>
         <p className="text-muted-foreground">{post.excerpt}</p>
-        <Badge className={cn('rounded-sm', style.tint)}>{post.category}</Badge>
+        <Badge className={style.tint}>{post.category}</Badge>
       </div>
       <div className="text-muted-foreground flex shrink-0 flex-col items-end justify-between text-right">
         <div>

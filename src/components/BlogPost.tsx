@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom';
 
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { cn } from '@/lib/utils';
 import { tagStyle } from '@/lib/tags';
 import Appshell from './Appshell';
 import Markdown from './Markdown';
@@ -38,7 +37,7 @@ export default function BlogPost() {
       <ReadingProgress />
       <article className="mx-auto flex w-full max-w-3xl flex-col gap-4 px-4 py-8 md:px-8">
         {backLink}
-        <Card className="rounded-md">
+        <Card>
           <CardContent className="flex flex-col gap-4">
             <header className="flex flex-col gap-3 border-b pb-4">
               <h1 className="text-xl font-bold">{post.title}</h1>
@@ -47,11 +46,9 @@ export default function BlogPost() {
                 {readMinutes && ` · ${readMinutes} min read`}
               </p>
               <div className="flex flex-wrap gap-1">
-                <Badge className={cn('rounded-sm', tagStyle(post.category).tint)}>
-                  {post.category}
-                </Badge>
+                <Badge className={tagStyle(post.category).tint}>{post.category}</Badge>
                 {post.tags.map((tag) => (
-                  <Badge key={tag} variant="outline" className="rounded-sm">
+                  <Badge key={tag} variant="outline">
                     {tag}
                   </Badge>
                 ))}

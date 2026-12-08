@@ -4,6 +4,7 @@ import { Search } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import Appshell from './Appshell';
+import Container from './Container';
 import PageHeader from './PageHeader';
 import FilterPills from './FilterPills';
 import PostRow from './PostRow';
@@ -26,14 +27,14 @@ export default function Blog() {
 
   return (
     <Appshell>
-      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8 md:px-8">
+      <Container className="flex flex-col gap-8 py-10 md:py-14">
         <PageHeader title="Blog" subtitle="Thoughts on cloud, code and everything else" />
 
         {posts.length === 0 ? (
           <ComingSoon message="The first posts on cloud and code are on their way. Check back soon." />
         ) : (
           <>
-            <Card className="gap-3 rounded-md py-3">
+            <Card className="gap-3 py-3">
               <CardContent className="flex flex-col gap-3">
                 <div className="relative max-w-md">
                   <Search
@@ -46,7 +47,7 @@ export default function Blog() {
                     placeholder="Search posts..."
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    className="rounded-sm pl-8"
+                    className="pl-8"
                   />
                 </div>
                 <FilterPills
@@ -69,7 +70,7 @@ export default function Blog() {
             </div>
           </>
         )}
-      </div>
+      </Container>
     </Appshell>
   );
 }
